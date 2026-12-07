@@ -107,7 +107,16 @@
     event.preventDefault();
 
     if (username.value === 'Admin' && pass.value === 'Admin') {
-      window.location.href = '../index.html';
+      try {
+        sessionStorage.setItem('katson-authenticated', 'true');
+      } catch (error) {
+        console.error('Unable to save the sign-in session:', error);
+        message.textContent = 'Your browser blocked the sign-in session. Enable site storage and try again.';
+        message.hidden = false;
+        return;
+      }
+
+      window.location.replace('../index.html');
       return;
     }
 
